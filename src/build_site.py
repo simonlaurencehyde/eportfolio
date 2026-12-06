@@ -37,7 +37,7 @@ def head(title, desc, page):
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Simon Hyde, home">
-      <img src="media/logo-128.webp" alt="" width="44" height="44"><span>Simon Hyde</span>
+      <span class="app"><img src="media/logo-128.webp" alt="" width="40" height="40"><small>Home</small></span><span class="name">Simon Hyde</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
     <nav class="nav" id="site-nav" aria-label="Main">

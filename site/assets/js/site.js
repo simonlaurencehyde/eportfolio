@@ -30,6 +30,61 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  /* psychedelic trip back home when the logo is pressed (skipped for reduced motion) */
+  (function () {
+    var brand = document.querySelector('.brand');
+    var arriving = false;
+    try { arriving = sessionStorage.getItem('trip') === '1'; sessionStorage.removeItem('trip'); } catch (e) {}
+    if (reduce || !brand) return;
+    function makeTrip(x, y) {
+      var o = document.createElement('div'); o.className = 'trip'; o.setAttribute('aria-hidden', 'true');
+      o.style.setProperty('--x', x + 'px'); o.style.setProperty('--y', y + 'px');
+      var cv = document.createElement('canvas'); o.appendChild(cv); document.body.appendChild(o);
+      var g = cv.getContext('webgl', { antialias: false, powerPreference: 'high-performance' });
+      var stop = false;
+      if (g) {
+        var d = Math.min(devicePixelRatio, 1.5) * .6;
+        cv.width = innerWidth * d | 0; cv.height = innerHeight * d | 0; g.viewport(0, 0, cv.width, cv.height);
+        var f = 'precision mediump float;uniform vec2 r;uniform float t;' +
+          'void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;float R=length(p),A=atan(p.y,p.x);' +
+          'p*=mat2(cos(t*.9),-sin(t*.9),sin(t*.9),cos(t*.9));' +
+          'float k=6.2831/8.;A=abs(mod(A+t*.7,k)-k*.5);vec2 q=vec2(cos(A),sin(A))*R;' +
+          'float z=.35/(R+.04)+t*3.;' +
+          'for(int i=0;i<4;i++){q=abs(q)/dot(q,q)-vec2(.92+.04*sin(t*1.3),.58);}' +
+          'float v=length(q)*.35+z*.5+A*2.;' +
+          'vec3 c=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+v+t*.5));' +
+          'c*=.6+.4*sin(z*3.-R*14.);c=mix(c,vec3(1.,.55,.15),smoothstep(.35,0.,R)*.35);' +
+          'c*=smoothstep(1.8,.15,R)*.9+.1;gl_FragColor=vec4(c,1.);}';
+        var sh = function (ty, s) { var x = g.createShader(ty); g.shaderSource(x, s); g.compileShader(x); return x; };
+        var P = g.createProgram();
+        g.attachShader(P, sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+        g.attachShader(P, sh(g.FRAGMENT_SHADER, f)); g.linkProgram(P); g.useProgram(P);
+        var B = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, B);
+        g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+        var L = g.getAttribLocation(P, 'p'); g.enableVertexAttribArray(L); g.vertexAttribPointer(L, 2, g.FLOAT, false, 0, 0);
+        var ur = g.getUniformLocation(P, 'r'), ut = g.getUniformLocation(P, 't'), t0 = performance.now();
+        (function loop(n) { if (stop) return; g.uniform2f(ur, cv.width, cv.height); g.uniform1f(ut, (n - t0) / 1000); g.drawArrays(g.TRIANGLES, 0, 3); requestAnimationFrame(loop); })(t0);
+      } else { o.style.background = 'conic-gradient(from 0deg,#ff2d55,#ff9f0a,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff2d55)'; }
+      return { el: o, stop: function () { stop = true; } };
+    }
+    brand.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var rc = brand.querySelector('img').getBoundingClientRect();
+      var tr = makeTrip(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      var im = document.createElement('img'); im.src = brand.querySelector('img').src; im.alt = ''; tr.el.appendChild(im);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tr.el.classList.add('open'); }); });
+      try { sessionStorage.setItem('trip', '1'); } catch (e2) {}
+      setTimeout(function () { location.href = brand.href; }, 1500);
+    });
+    if (arriving) {
+      var tr = makeTrip(innerWidth / 2, innerHeight / 2);
+      tr.el.classList.add('arrive', 'open');
+      setTimeout(function () { tr.el.classList.remove('open'); }, 350);
+      setTimeout(function () { tr.stop(); tr.el.remove(); }, 1500);
+    }
+  })();
+
   /* full-page smoke background (WebGL) + cursor embers (2D canvas, not near buttons or links); off for reduced motion */
   if (reduce) return;
   document.querySelectorAll('canvas.fx').forEach(function (el) { el.remove(); });
