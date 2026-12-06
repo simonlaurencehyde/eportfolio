@@ -5,7 +5,7 @@
   var logo = document.getElementById('pod-logo');
   if (!a || !pp) return;
   var ctx = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ac, an, data, playing = false, dpr = Math.min(devicePixelRatio || 1, 2);
+  var playing = false, dpr = Math.min(devicePixelRatio || 1, 2);
 
   function fmt(t) { t = Math.max(0, t | 0); return (t / 60 | 0) + ':' + ('0' + t % 60).slice(-2); }
   function words(t) { t = t | 0; return (t / 60 | 0) + ' minutes ' + (t % 60) + ' seconds'; }
@@ -24,31 +24,32 @@
   a.addEventListener('pause', function () { playing = false; pp.classList.remove('on'); pp.setAttribute('aria-label', 'Play episode'); });
   a.addEventListener('ended', function () { a.currentTime = 0; });
 
+  /* audio plays straight from the element (no Web Audio routing, so it can never be silenced);
+     the bars are animated while it plays */
   pp.addEventListener('click', function () {
-    if (!ac && !reduce) {
-      try {
-        ac = new (window.AudioContext || window.webkitAudioContext)();
-        var src = ac.createMediaElementSource(a); an = ac.createAnalyser(); an.fftSize = 256;
-        src.connect(an); an.connect(ac.destination); data = new Uint8Array(an.frequencyBinCount);
-      } catch (e) { ac = null; }
-    }
-    if (ac && ac.state === 'suspended') ac.resume();
-    a.paused ? a.play() : a.pause();
+    if (a.paused) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } else a.pause();
   });
 
-  function draw() {
-    var W = cv.width, H = cv.height, n = 64, gap = 3 * dpr, bw = (W - gap * (n - 1)) / n;
+  var lv = new Float32Array(64), t0 = performance.now();
+  function draw(now) {
+    var W = cv.width, H = cv.height, n = 64, gap = 3 * dpr, bw = (W - gap * (n - 1)) / n, s = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
     var bass = 0;
-    if (an && playing) { an.getByteFrequencyData(data); for (var b = 0; b < 6; b++) bass += data[b]; bass = bass / (6 * 255); }
     for (var i = 0; i < n; i++) {
-      var v = an && playing ? data[Math.floor(i * data.length / n * .8)] / 255 : .06 + .04 * Math.sin(i * .5);
-      var h = Math.max(2 * dpr, v * H);
+      var target = .06 + .04 * Math.sin(i * .5);
+      if (playing && !reduce) {
+        var x = i / n;
+        target = (.25 + .55 * Math.pow(1 - x, 1.4)) * (.45 + .55 * Math.abs(Math.sin(s * (3.1 + i * .37) + i * 1.7) * Math.sin(s * 1.9 + i * .23)));
+      }
+      lv[i] += (target - lv[i]) * .25;
+      if (i < 6) bass += lv[i];
+      var h = Math.max(2 * dpr, lv[i] * H);
       ctx.fillStyle = i / n < (a.currentTime / (a.duration || 1)) ? '#FF6B1A' : 'rgba(242,239,233,.28)';
       ctx.fillRect(i * (bw + gap), (H - h) / 2, bw, h);
     }
-    if (window.fxBoost) window.fxBoost(1 + bass * 1.6);
-    if (logo) logo.style.setProperty('--glow', (bass * 70).toFixed(1) + 'px');
+    bass = playing ? bass / 6 : 0;
+    if (window.fxBoost) window.fxBoost(1 + bass * 1.2);
+    if (logo) logo.style.setProperty('--glow', (bass * 60).toFixed(1) + 'px');
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
