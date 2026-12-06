@@ -30,7 +30,7 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* full-page smoke background (WebGL) + burning cursor with embers (2D canvas); off for reduced motion */
+  /* full-page smoke background (WebGL) + cursor embers (2D canvas, not near buttons or links); off for reduced motion */
   if (reduce) return;
   document.querySelectorAll('canvas.fx').forEach(function (el) { el.remove(); });
   var c = document.createElement('canvas'); c.className = 'fx-page'; c.setAttribute('aria-hidden', 'true');
@@ -43,14 +43,12 @@
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}' +
     'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}' +
-    'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;float T=t*.045;' +
+    'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;float T=t*.1;' +
     'vec2 dm=(uv-m)*vec2(r.x/r.y,1.);float fall=exp(-dot(dm,dm)*9.)*a;q+=(vec2(-dm.y,dm.x)*2.2-v*9.)*fall;' +
     'vec2 w=vec2(fbm(q+vec2(0.,T)),fbm(q+vec2(5.2,1.3)-T));float s=fbm(q+2.4*w+vec2(T*.6,-T));' +
-    'float d=length(dm);float light=smoothstep(.95,0.,d)*.7*a+.22;float ember=smoothstep(.55,.95,s)*light+smoothstep(.3,.85,s)*fall*.55;' +
-    'vec3 col=vec3(.039)+vec3(1.,.42,.10)*ember*.42*k+vec3(.8,.28,0.)*pow(s,4.)*.18*light*k;' +
-    'float f2=fbm(dm*14.+vec2(0.,-t*1.6));float core=exp(-d*d*70.)*a;' +
-    'float burn=smoothstep(.0,.35,exp(-d*d*28.)*a*1.25-f2*.75);' +
-    'col+=vec3(1.,.38,.05)*burn*.85+vec3(1.,.62,.2)*core*(.55+.45*f2)+vec3(1.,.9,.7)*pow(core,4.)*.5;' +
+    'float d=length(dm);float light=smoothstep(.95,0.,d)*.5*a+.32;float ember=smoothstep(.48,.92,s)*light+smoothstep(.3,.85,s)*fall*.45;' +
+    'float s2=fbm(q*1.4+1.6*w+vec2(T*1.3,-T*2.4));float s3=fbm(q*.8-w+vec2(-T*.8,-T*1.6));' +
+    'vec3 col=vec3(.039)+vec3(1.,.42,.10)*ember*.42*k+vec3(.8,.28,0.)*pow(s,4.)*.18*light*k+vec3(.62,.27,.08)*smoothstep(.42,.9,s2)*.26*k+vec3(.32,.17,.1)*smoothstep(.4,.85,s3)*.22;' +
     'col*=mix(1.,smoothstep(1.6,.2,distance(uv,vec2(.5,.5))),.7);gl_FragColor=vec4(col,1.);}';
   var U, mx = .72, my = .6, vx = 0, vy = 0, tx = mx, ty = my, boost = 1, k = 1, act = 0, on = false, start = performance.now();
   window.fxBoost = function (v) { boost = v; };
@@ -65,11 +63,20 @@
     U = {}; ['r', 't', 'm', 'v', 'k', 'a'].forEach(function (u) { U[u] = gl.getUniformLocation(pr, u); });
   }
   var ex = 0, ey = 0, px = 0, py = 0, pvx = 0, pvy = 0, W = 0, H = 0, DPR = 1, parts = [];
-  var ctx = ec.getContext('2d');
+  var ctx = ec.getContext('2d'), nearCheck = false, near = false;
+  var HIT = 'a,button,input,select,textarea,summary,label,[role="tab"],[role="button"],.btn';
+  function nearControl(x, y) {
+    var pts = [[0, 0], [-28, 0], [28, 0], [0, -28], [0, 28]];
+    for (var i = 0; i < pts.length; i++) {
+      var el = document.elementFromPoint(x + pts[i][0], y + pts[i][1]);
+      if (el && el.closest && el.closest(HIT)) return true;
+    }
+    return false;
+  }
   addEventListener('pointermove', function (e) {
     tx = e.clientX / innerWidth; ty = 1 - e.clientY / innerHeight;
     if (!on) { px = ex = e.clientX; py = ey = e.clientY; mx = tx; my = ty; }
-    ex = e.clientX; ey = e.clientY; on = true;
+    ex = e.clientX; ey = e.clientY; on = true; nearCheck = true;
   }, { passive: true });
   document.addEventListener('pointerleave', function () { on = false; });
   addEventListener('blur', function () { on = false; });
@@ -98,10 +105,11 @@
         gl.uniform2f(U.m, mx, my); gl.uniform2f(U.v, vx, vy); gl.uniform1f(U.k, k); gl.uniform1f(U.a, act);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
-      /* embers fly off the burning point */
+      /* embers fly off the cursor */
       var nx = px + (ex - px) * .35, ny = py + (ey - py) * .35;
       pvx = nx - px; pvy = ny - py; px = nx; py = ny;
-      if (on) spawn(1 + (Math.random() < .6 ? 1 : 0) + Math.min(8, Math.hypot(pvx, pvy) * .25 | 0));
+      if (nearCheck) { near = nearControl(ex, ey); nearCheck = false; }
+      if (on && !near) spawn(1 + (Math.random() < .6 ? 1 : 0) + Math.min(8, Math.hypot(pvx, pvy) * .25 | 0));
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       var tt = now / 1000;
