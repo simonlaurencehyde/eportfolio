@@ -238,3 +238,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .scrim{background:linear-gradient(180deg,rgba(10,10,10,.6) 0%,rgba(10,10,10,.2) 30%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.96) 100%)}
 .film-hero .eyebrow{text-shadow:0 1px 12px rgba(0,0,0,.8)}
 @media (max-width:760px){.hero.home{min-height:auto;padding-top:calc(var(--head) + 72px)}}
+/* contact heading sized to its half-width column so "something" fits */
+#ct-title{font-size:clamp(48px,6.4vw,124px)}
+@media (max-width:900px){#ct-title{font-size:clamp(48px,15vw,124px)}}
