@@ -85,5 +85,16 @@ for name, (title, desc, js) in PAGES.items():
     if not PREVIEW:
         html = re.sub(r'(href|src)="((?:assets|media)/[^"]*|[a-z0-9-]+\.html)"', r'\1="/\2"', html)
         html = html.replace('href="/index.html"', 'href="/"')
+    # cache-busting: add ?v=<content hash> to CSS/JS/media so browsers never keep an old copy
+    import hashlib
+    SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
+    def _ver(m):
+        attr, path = m.group(1), m.group(2)
+        fp = SITE / path.lstrip("/")
+        if fp.is_file():
+            h = hashlib.md5(fp.read_bytes()).hexdigest()[:8]
+            return f'{attr}="{path}?v={h}"'
+        return m.group(0)
+    html = re.sub(r'(href|src|poster)="(/?(?:assets|media)/[^"?]*)"', _ver, html)
     (OUT / name).write_text(html)
     print("built", name, len(html))
