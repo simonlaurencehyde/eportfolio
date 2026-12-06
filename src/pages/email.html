@@ -1,0 +1,66 @@
+<section class="hero short" aria-labelledby="em-title">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow fade">Email campaign &middot; Draft</p>
+    <h1 id="em-title" class="display h1"><span class="line"><span>Launch</span></span><span class="line"><span class="accent">email</span></span></h1>
+    <p class="lede fade" style="margin-top:20px">A product-drop email for the Kneecap x The Estate sneaker. One send, three readers: switch between them to see what changes.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="pers-title">
+  <div class="wrap grid-2 email-grid">
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="Preview the email as">
+        <button class="tab" role="tab" type="button" id="t0" aria-selected="true" aria-controls="mail" data-i="0">Aoife, Dublin</button>
+        <button class="tab" role="tab" type="button" id="t1" aria-selected="false" aria-controls="mail" data-i="1" tabindex="-1">Cian, Belfast</button>
+        <button class="tab" role="tab" type="button" id="t2" aria-selected="false" aria-controls="mail" data-i="2" tabindex="-1">New subscriber</button>
+      </div>
+      <article class="mail" id="mail" role="tabpanel" aria-labelledby="t0" aria-live="polite">
+        <div class="meta"><div class="from">From: <b>The Estate</b> &lt;drops@theestate.example&gt;</div>
+          <div>Subject: <b id="subj">Aoife, your size is in stock</b><span class="n" aria-label="personalisation 1">1</span></div></div>
+        <div class="body">
+          <p class="logo">Kneecap <span>x</span> The Estate</p>
+          <img class="hero-img" src="media/mockup.webp" alt="Kneecap x The Estate sneaker in black suede with green panels, shown from several angles" width="1254" height="1254" loading="lazy">
+          <h2 class="mail-h">Worn loud.</h2>
+          <p id="hi"></p>
+          <p>The Kneecap x The Estate low drops this Friday at 10am. Black suede, green panels, an orange heel tab and Irish-language detailing on the tongue. 20% of every pair goes to Palestine.</p>
+          <div class="box" id="pick"></div>
+          <a class="mail-cta" href="#" aria-disabled="true" onclick="return false">Shop the drop</a>
+          <div class="box" id="loc"></div>
+        </div>
+        <p class="foot">You're getting this because you signed up at theestate.example. Unsubscribe any time.</p>
+      </article>
+      <p class="muted" style="font-size:14px;margin-top:14px">Draft for a fictional launch: names, dates, sizes and the charity share are made up for this example.</p>
+    </div>
+
+    <div>
+      <p class="eyebrow rv">Personalisation</p>
+      <h2 id="pers-title" class="display h2 rv" style="margin-bottom:28px">3 things that <span class="accent">change</span></h2>
+      <ol class="pers">
+        <li class="card rv"><span class="pnum" aria-hidden="true">1</span><div><h3>First name</h3><p>The subject line and greeting pull the subscriber's first name from the sign-up form using a merge tag, so &lsquo;Aoife, your size is in stock&rsquo; reads like it was written for one person. New subscribers with no name on file get a friendly default instead.</p></div></li>
+        <li class="card rv"><span class="pnum" aria-hidden="true">2</span><div><h3>Browsing history</h3><p>The &lsquo;Picked for you&rsquo; block shows the colourway and size each reader last viewed on the site, and whether it's in stock. People with no history see the best-selling colourway instead.</p></div></li>
+        <li class="card rv"><span class="pnum" aria-hidden="true">3</span><div><h3>Location</h3><p>Readers in Dublin and Belfast see the date and time of the launch pop-up near them. Everyone else sees online delivery times instead.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section refl" aria-labelledby="refl-title">
+  <div class="wrap">
+    <p class="eyebrow rv">Reflection</p>
+    <h2 id="refl-title" class="display h2 rv" style="margin-bottom:clamp(32px,5vw,56px)">One send, many readers</h2>
+    <div class="grid-3">
+      <article class="card rv"><p class="num" aria-hidden="true">01</p><h3 class="display h3">How I made it</h3>
+        <p>I wrote a launch email for the Kneecap x The Estate shoe so it ties in with my featured project and uses the same product images. I built the draft as a coded mock-up on this page, laid out the way it would be in Mailchimp: subject line, a short hook, the hero image, one button, then blocks that change for each reader.</p>
+        <p>The tabs above the email show how the same send looks to three different subscribers.</p>
+        <p class="muted" style="font-size:14px">AI use: the mock-up and this text were made with Claude (Anthropic) and edited by me.</p></article>
+      <article class="card rv"><p class="num" aria-hidden="true">02</p><h3 class="display h3">Why hire me</h3>
+        <p>Email is still one of the cheapest channels for driving sales, and this draft shows I know how to use it properly: one clear message, one button, and personalisation that changes what each reader actually sees rather than just adding their name.</p>
+        <p>I can write short, on-brand copy and plan how customer data like sign-up details, browsing history and location is used to make an email more relevant.</p></article>
+      <article class="card rv"><p class="num" aria-hidden="true">03</p><h3 class="display h3">What I'd do better</h3>
+        <p>Next time I'd build and send it for real in Mailchimp so I could A/B test two subject lines and track open and click rates.</p>
+        <p>I'd also add a plain-text version and test the layout in Gmail and Outlook on a phone, since that's where most people would open it.</p></article>
+    </div>
+  </div>
+</section>

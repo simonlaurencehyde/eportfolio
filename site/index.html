@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Hyde | ePortfolio</title>
+<meta name="description" content="Portfolio of Simon Hyde, Business and Digital Technology student at IADT: podcast, email campaign and digital content projects.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="/media/favicon.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Simon Hyde, home">
+      <img src="/media/logo-128.webp" alt="" width="44" height="44"><span>Simon Hyde</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/podcast.html">Podcast</a></li><li><a href="/email.html">Email</a></li><li><a href="/kneecap.html">Kneecap</a></li><li><a href="/contact.html">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero home" aria-labelledby="hero-title">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 id="hero-title" class="sr-only">Simon Hyde</h1>
+    <canvas id="name" aria-hidden="true" class="name-canvas"></canvas>
+    <p class="meta fade"><span class="accent">IADT</span><b>Business and Digital Technology</b><span>2nd year</span></p>
+  </div>
+  <video id="film" src="/media/kneecap-promo.mp4" poster="media/kneecap-promo-poster.jpg" muted playsinline loop preload="auto" crossorigin="anonymous" aria-hidden="true" tabindex="-1" style="display:none"></video>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap grid-2 about">
+    <figure class="portrait rv">
+      <img src="/media/profile.webp" alt="Portrait of Simon Hyde" width="900" height="900" loading="lazy">
+    </figure>
+    <div class="rv">
+      <p class="eyebrow">About me</p>
+      <h2 id="about-title" class="display h2">Business student.<br><span class="accent">Content maker.</span></h2>
+      <div class="ph draft" style="margin-top:28px">
+        <p>I'm Simon Hyde, a second-year Business and Digital Technology student at IADT in Dún Laoghaire. I like the point where business meets content: working out who an audience is, then making something they will actually watch, listen to or open.</p>
+        <p>This portfolio brings together my digital marketing work: a group MMA podcast I co-hosted, a personalised launch email, and a concept sneaker campaign I built with AI tools and edited in CapCut. Each project ends with what I learned and what I would do better next time.</p>
+        <p style="margin:0">The site itself is hand-coded in HTML, CSS and JavaScript and hosted on Amazon Web Services.</p>
+      </div>
+      <h3 class="sr-only">Skills and tools</h3>
+      <ul class="chips" style="margin-top:28px" aria-label="Skills and tools">
+        <li>Video editing (CapCut)</li><li>Podcast production</li><li>Email marketing</li><li>Audience research</li>
+        <li>Canva</li><li>Generative AI tools</li><li>HTML, CSS, JavaScript</li><li>AWS S3 + CloudFront</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="eyebrow rv">Digital marketing materials</p>
+    <h2 id="work-title" class="display h2 rv" style="margin-bottom:clamp(32px,5vw,56px)">Selected work</h2>
+    <div class="grid-3">
+      <a class="proj rv" href="/podcast.html">
+        <div class="thumb" style="background:#111"><img src="/media/logo.webp" alt="" width="320" height="320" loading="lazy" style="object-fit:contain;padding:8%"></div>
+        <div class="body"><p class="eyebrow" style="margin:0">01 &middot; Podcast</p><h3 class="display h3">Breakin' Brawlz</h3><p>A group MMA and boxing podcast: name, audience research, logo and a 20-minute episode.</p><span class="go">Listen and read the reflection &rarr;</span></div>
+      </a>
+      <a class="proj rv" href="/email.html">
+        <div class="thumb"><img src="/media/mockup.webp" alt="" width="1254" height="1254" loading="lazy"></div>
+        <div class="body"><p class="eyebrow" style="margin:0">02 &middot; Email campaign</p><h3 class="display h3">Launch email</h3><p>A personalised product-drop email that changes for each reader, with three personalisation elements.</p><span class="go">See the email &rarr;</span></div>
+      </a>
+      <a class="proj rv" href="/kneecap.html">
+        <div class="thumb"><img src="/media/kneecap-promo-poster.jpg" alt="" width="1600" height="900" loading="lazy"></div>
+        <div class="body"><p class="eyebrow" style="margin:0">03 &middot; Digital content</p><h3 class="display h3">Kneecap x The Estate</h3><p>A concept sneaker campaign: AI-designed product, a promo film and a vertical cut for TikTok and Reels.</p><span class="go">Watch the campaign &rarr;</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="wrap cta rv">
+    <h2 id="cta-title" class="display h2">Let's make <span class="accent">something</span></h2>
+    <a class="btn primary" href="/contact.html">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p style="margin:0">&copy; 2026 Simon Hyde &middot; N00256201 &middot; IADT</p>
+    <ul>
+      <li><a href="mailto:N00256201@iadt.student.ie">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/simon-laurence-hyde/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/simonlaurencehyde" rel="noopener">GitHub</a></li>
+    </ul>
+    <p style="margin:0">Hand-coded in HTML, CSS and JavaScript. Hosted on AWS (Amazon S3 + CloudFront).</p>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/home.js" defer></script>
+</body>
+</html>

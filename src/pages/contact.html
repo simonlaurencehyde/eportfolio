@@ -1,0 +1,36 @@
+<section class="hero" aria-labelledby="ct-title">
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap grid-2 contact-grid">
+    <div>
+      <p class="eyebrow fade">Contact</p>
+      <h1 id="ct-title" class="display h1"><span class="line"><span>Let's make</span></span><span class="line"><span class="accent">something</span></span></h1>
+      <p class="lede fade" style="margin-top:20px">I'm Simon, a second-year Business and Digital Technology student at IADT. I make video, audio and email content, and I'm happy to talk about placements, projects or anything in this portfolio.</p>
+      <p class="fade" style="margin-top:28px"><a class="btn primary" href="mailto:N00256201@iadt.student.ie">Email me {{ARROW}}</a></p>
+    </div>
+    <ul class="clist fade" aria-label="Contact details">
+      <li><span class="lab">Email</span><a class="val" href="mailto:N00256201@iadt.student.ie">N00256201@iadt.student.ie</a><button class="mini" id="cp" type="button" aria-describedby="cp-status">Copy</button></li>
+      <li><span class="lab">LinkedIn</span><a class="val" href="https://www.linkedin.com/in/simon-laurence-hyde/" rel="noopener">simon-laurence-hyde</a></li>
+      <li><span class="lab">GitHub</span><a class="val" href="https://github.com/simonlaurencehyde" rel="noopener">simonlaurencehyde</a></li>
+      <li><span class="lab">Course</span><span class="val">Business and Digital Technology, 2nd year</span></li>
+      <li><span class="lab">College</span><span class="val">IADT, Dún Laoghaire</span></li>
+      <li><span class="lab">Student no.</span><span class="val">N00256201</span></li>
+    </ul>
+    <p id="cp-status" class="sr-only" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section" id="cv" aria-labelledby="cv-title">
+  <div class="wrap">
+    <p class="eyebrow rv">CV</p>
+    <h2 id="cv-title" class="display h2 rv" style="margin-bottom:28px">Experience &amp; education</h2>
+    <div class="ph rv">Your CV goes here: education, experience and skills, plus a &lsquo;Download CV (PDF)&rsquo; button once you send the file.</div>
+  </div>
+</section>
+<script>
+document.getElementById('cp').addEventListener('click', function () {
+  var b = this, s = document.getElementById('cp-status'), t = 'N00256201@iadt.student.ie';
+  function ok() { b.textContent = 'Copied'; s.textContent = 'Email address copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+});
+</script>
