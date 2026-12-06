@@ -58,7 +58,7 @@ FOOT = '''</main>
       <li><a href="https://www.linkedin.com/in/simon-laurence-hyde/" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/simonlaurencehyde" rel="noopener">GitHub</a></li>
     </ul>
-    <p style="margin:0">Hand-coded in HTML, CSS and JavaScript. Hosted on AWS (Amazon S3 + CloudFront).</p>
+    <p style="margin:0">Hosted on AWS (Amazon S3 + CloudFront).</p>
   </div>
 </footer>
 <script src="assets/js/site.js" defer></script>
