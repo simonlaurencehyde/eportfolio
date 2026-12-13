@@ -70,8 +70,8 @@ FOOT = '''</main>
 PAGES = {
     "index.html": ("Simon Hyde | ePortfolio", "Portfolio of Simon Hyde, Business and Digital Technology student at IADT: podcast, email campaign and digital content projects.", "js/home.js"),
     "podcast.html": ("Breakin' Brawlz MMA Podcast | Simon Hyde", "Breakin' Brawlz, a group MMA and boxing podcast: listen to the episode and read how it was made.", "js/podcast.js"),
-    "email.html": ("Email campaign | Simon Hyde", "A personalised launch email for the Kneecap x The Estate sneaker, with three personalisation elements explained.", "js/email.js"),
-    "kneecap.html": ("Kneecap x The Estate | Simon Hyde", "A concept sneaker campaign: AI-generated product, promo film and vertical cut for TikTok and Reels.", "js/kneecap.js"),
+    "email.html": ("Email campaign | Simon Hyde", "A personalised launch email for the Kneecap The Estate sneaker, with three personalisation elements explained.", "js/email.js"),
+    "kneecap.html": ("Kneecap The Estate | Simon Hyde", "A concept sneaker campaign: AI-generated product, promo film and vertical cut for TikTok and Reels.", "js/kneecap.js"),
     "contact.html": ("Contact | Simon Hyde", "Contact Simon Hyde: email, LinkedIn and GitHub.", None),
     "404.html": ("Page not found | Simon Hyde", "This page does not exist.", None),
 }
