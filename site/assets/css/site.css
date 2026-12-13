@@ -283,3 +283,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .dl-row{margin-top:16px}
 .dl-row .btn svg{width:18px;height:18px}
 .dl-row .muted{font-weight:400;opacity:.75}
+
+/* home hero fills exactly the first screen under the header, so the name pyramid and the line under it are visible on open */
+@media (min-width:761px){.hero.home{min-height:calc(100svh - var(--head));height:calc(100svh - var(--head));padding:clamp(16px,3vh,36px) 0 clamp(20px,4vh,44px);align-items:center}}

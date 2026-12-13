@@ -19,7 +19,9 @@
     var wrap = cv.parentElement, cs = getComputedStyle(wrap);
     var w = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var meta = wrap.querySelector('.meta');
-    var availH = Math.max(240, cv.closest('.hero').clientHeight - 200 - (meta ? meta.offsetHeight : 0));
+    var hero = cv.closest('.hero'), hs = getComputedStyle(hero);
+    var mm = meta ? meta.offsetHeight + parseFloat(getComputedStyle(meta).marginTop) : 0;
+    var availH = Math.max(200, hero.clientHeight - parseFloat(hs.paddingTop) - parseFloat(hs.paddingBottom) - mm - 8);
     ctx.font = '400 100px Anton';
     var tw = ctx.measureText(TXT).width / 100;
     fsMax = Math.min(w / tw, availH / (sum * LH + GAP * (ROWS.length - 1)));
