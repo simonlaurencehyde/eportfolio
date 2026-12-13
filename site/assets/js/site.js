@@ -89,25 +89,16 @@
       } else { o.style.background = 'conic-gradient(from 0deg,#ff2d55,#ff9f0a,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff2d55)'; }
       return { el: o, stop: function () { stop = true; } };
     }
-    function go(x, y) {
-      var tr = makeTrip(x, y);
-      var im = document.createElement('img'); im.src = brand.querySelector('img').src; im.alt = ''; tr.el.appendChild(im);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { tr.el.classList.add('open'); }); });
-      try { sessionStorage.setItem('trip', String(Date.now())); } catch (e2) {}
-      setTimeout(function () { location.href = brand.href; }, 3600);
-    }
     brand.addEventListener('click', function (e) {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       var rc = brand.querySelector('img').getBoundingClientRect();
-      go(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      var tr = makeTrip(rc.left + rc.width / 2, rc.top + rc.height / 2);
+      var im = document.createElement('img'); im.src = brand.querySelector('img').src; im.alt = ''; tr.el.appendChild(im);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { tr.el.classList.add('open'); }); });
+      try { sessionStorage.setItem('trip', String(Date.now())); } catch (e2) {}
+      setTimeout(function () { location.href = brand.href; }, 3600);
     });
-    /* the home pyramid is a second way in */
-    var pyr = document.getElementById('name');
-    if (pyr) {
-      pyr.style.cursor = 'pointer'; pyr.style.pointerEvents = 'auto';
-      pyr.addEventListener('click', function (e) { go(e.clientX, e.clientY); });
-    }
     if (arriving) {
       var tr = makeTrip(innerWidth / 2, innerHeight / 2, (Date.now() - tripAt) / 1000);
       tr.el.classList.add('arrive', 'open');
