@@ -107,12 +107,11 @@
     }
   })();
 
-  /* full-page smoke background (WebGL) + cursor embers (2D canvas, not near buttons or links); off for reduced motion */
+  /* full-page smoke background (WebGL); off for reduced motion. No cursor effect. */
   if (reduce) return;
   document.querySelectorAll('canvas.fx').forEach(function (el) { el.remove(); });
   var c = document.createElement('canvas'); c.className = 'fx-page'; c.setAttribute('aria-hidden', 'true');
-  var ec = document.createElement('canvas'); ec.className = 'embers'; ec.setAttribute('aria-hidden', 'true');
-  document.body.prepend(c); document.body.appendChild(ec);
+  document.body.prepend(c);
   var gl = c.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
   if (!gl) { c.remove(); }
   var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
@@ -139,70 +138,19 @@
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     U = {}; ['r', 't', 'm', 'v', 'k', 'a'].forEach(function (u) { U[u] = gl.getUniformLocation(pr, u); });
   }
-  var ex = 0, ey = 0, px = 0, py = 0, pvx = 0, pvy = 0, W = 0, H = 0, DPR = 1, parts = [];
-  var ctx = ec.getContext('2d'), nearCheck = false, near = false;
-  var HIT = 'a,button,input,select,textarea,summary,label,[role="tab"],[role="button"],.btn';
-  function nearControl(x, y) {
-    var pts = [[0, 0], [-28, 0], [28, 0], [0, -28], [0, 28]];
-    for (var i = 0; i < pts.length; i++) {
-      var el = document.elementFromPoint(x + pts[i][0], y + pts[i][1]);
-      if (el && el.closest && el.closest(HIT)) return true;
-    }
-    return false;
-  }
-  addEventListener('pointermove', function (e) {
-    tx = e.clientX / innerWidth; ty = 1 - e.clientY / innerHeight;
-    if (!on) { px = ex = e.clientX; py = ey = e.clientY; mx = tx; my = ty; }
-    ex = e.clientX; ey = e.clientY; on = true; nearCheck = true;
-  }, { passive: true });
-  document.addEventListener('pointerleave', function () { on = false; });
-  addEventListener('blur', function () { on = false; });
-  addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') on = false; });
   function size() {
     var d = Math.min(devicePixelRatio, 1.5) * .5;
     if (gl) { c.width = Math.max(2, innerWidth * d | 0); c.height = Math.max(2, innerHeight * d | 0); gl.viewport(0, 0, c.width, c.height); }
-    DPR = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight;
-    ec.width = W * DPR | 0; ec.height = H * DPR | 0; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   addEventListener('resize', size); size();
-  function spawn(n) {
-    for (var i = 0; i < n && parts.length < 80; i++) {
-      var ang = Math.random() * 6.283, rr = Math.random() * 10;
-      parts.push({ x: px + Math.cos(ang) * rr, y: py + Math.sin(ang) * rr,
-        vx: (Math.random() - .5) * 2.4 + pvx * .25, vy: -(1 + Math.random() * 3) + pvy * .15,
-        l: 0, L: 35 + Math.random() * 70, s: .7 + Math.random() * 2, w: Math.random() * 6.283 });
-    }
-  }
   function frame(now) {
     if (!document.hidden) {
-      var dx = (tx - mx) * .09, dy = (ty - my) * .09; mx += dx; my += dy; vx += (dx - vx) * .2; vy += (dy - vy) * .2;
-      k += (boost - k) * .06; act += ((on ? 1 : 0) - act) * .06;
+      k += (boost - k) * .06;
       if (gl) {
         gl.uniform2f(U.r, c.width, c.height); gl.uniform1f(U.t, (now - start) / 1000 + 20);
         gl.uniform2f(U.m, mx, my); gl.uniform2f(U.v, vx, vy); gl.uniform1f(U.k, k); gl.uniform1f(U.a, act);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
-      /* embers fly off the cursor */
-      var nx = px + (ex - px) * .35, ny = py + (ey - py) * .35;
-      pvx = nx - px; pvy = ny - py; px = nx; py = ny;
-      if (nearCheck) { near = nearControl(ex, ey); nearCheck = false; }
-      if (on && !near) { var want = (1 + (Math.random() < .6 ? 1 : 0) + Math.min(8, Math.hypot(pvx, pvy) * .25 | 0)) * .25; spawn(Math.floor(want + Math.random())); }
-      ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      var tt = now / 1000;
-      for (var i = parts.length - 1; i >= 0; i--) {
-        var p = parts[i]; p.l++;
-        if (p.l > p.L) { parts.splice(i, 1); continue; }
-        p.vx += Math.sin(tt * 3 + p.w) * .06; p.vy -= .035; p.vx *= .985; p.vy *= .985;
-        p.x += p.vx; p.y += p.vy;
-        var f = p.l / p.L, al = (1 - f) * (.6 + .4 * Math.sin(p.l * .6 + p.w));
-        var g = 200 - f * 150 | 0, rad = p.s * (1 - f * .5);
-        ctx.fillStyle = 'rgba(255,' + (g * .55 | 0) + ',20,' + (al * .22).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, rad * 3.2, 0, 6.283); ctx.fill();
-        ctx.fillStyle = 'rgba(255,' + g + ',' + (f < .3 ? 120 : 40) + ',' + al.toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, 6.283); ctx.fill();
-      }
-      ctx.globalCompositeOperation = 'source-over';
     }
     requestAnimationFrame(frame);
   }
