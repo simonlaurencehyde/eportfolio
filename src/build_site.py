@@ -6,17 +6,22 @@ import os
 PREVIEW = os.environ.get("PREVIEW") == "1"
 OUT = SRC.parent / ("preview" if PREVIEW else "site")
 
-NAV = [("index.html", "Home"), ("podcast.html", "Podcast"), ("email.html", "Email"),
-       ("kneecap.html", "Kneecap"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("content", [("podcast.html", "Podcast"), ("kneecap.html", "Kneecap"), ("email.html", "Email")]), ("contact.html", "Contact")]
 
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
 def head(title, desc, page):
     cur = ' aria-current="page"'
-    items = "".join(
-        f'<li><a href="{href}"{cur if href == page else ""}>{label}</a></li>'
-        for href, label in NAV)
+    def item(href, label):
+        if isinstance(label, list):
+            here = any(h == page for h, _ in label)
+            sub = "".join(f'<li><a href="{h}"{cur if h == page else ""}>{l}</a></li>' for h, l in label)
+            return (f'<li class="dd{" here" if here else ""}"><button class="dd-btn" type="button" aria-expanded="false" '
+                    f'aria-controls="dd-content">Content<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
+                    f'<ul class="dd-menu" id="dd-content">{sub}</ul></li>')
+        return f'<li><a href="{href}"{cur if href == page else ""}>{label}</a></li>'
+    items = "".join(item(h, l) for h, l in NAV)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>

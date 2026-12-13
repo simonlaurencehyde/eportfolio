@@ -15,6 +15,18 @@
     });
   }
 
+  /* Content dropdown: click to toggle, closes on outside click and Escape */
+  var dd = document.querySelector('.nav .dd'), ddBtn = dd && dd.querySelector('.dd-btn');
+  if (dd && ddBtn) {
+    var setDd = function (open) { dd.classList.toggle('open', open); ddBtn.setAttribute('aria-expanded', String(open)); };
+    ddBtn.addEventListener('click', function (e) { e.stopPropagation(); setDd(!dd.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dd.classList.contains('open')) { setDd(false); ddBtn.focus(); }
+    });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) setDd(false); });
+  }
+
   /* hero text reveal */
   function ready() { document.body.classList.add('ready'); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(ready); });
