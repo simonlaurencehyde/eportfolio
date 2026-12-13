@@ -10,11 +10,7 @@
   var poster = new Image(); poster.src = v.getAttribute('poster');
 
   if (!reduce) {
-    /* open on the shoe close-up (0.4s in) and loop back to it, skipping the opening frames */
-    var START = .4;
-    var toStart = function () { try { v.currentTime = START; } catch (e) {} };
-    if (v.readyState >= 1) toStart(); else v.addEventListener('loadedmetadata', toStart, { once: true });
-    v.addEventListener('timeupdate', function () { if (v.currentTime > 3.5 || v.currentTime < START - .05) v.currentTime = START; });
+    v.addEventListener('timeupdate', function () { if (v.currentTime > 3.5) v.currentTime = 0; });
     v.play().catch(function () {});
     addEventListener('pointermove', function (e) { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
   }
