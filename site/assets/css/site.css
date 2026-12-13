@@ -303,3 +303,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .cv-side{display:flex;flex-direction:column;gap:16px}
 .cv-side .card p{margin:0}
 .cv-side .chips{margin:0}
+
+.mail-fallback{margin-top:16px;max-width:440px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.5}
+.mail-fallback[hidden]{display:none}
+.mail-opts{display:flex;gap:10px;margin-top:10px}
+.mail-opts .mini{display:inline-flex;align-items:center;text-decoration:none}

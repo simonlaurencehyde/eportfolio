@@ -7,6 +7,10 @@
       <h1 id="ct-title" class="display h1"><span class="line"><span>Let's make</span></span><span class="line"><span class="accent">something</span></span></h1>
       <p class="lede fade" style="margin-top:20px">I'm Simon, a second-year Business and Digital Technology student at IADT. Halfway through my degree, I've built skills on both sides of a digital business. On the business side I have learned about management, data and cyber law, accounting, data analysis and working out exactly what a client needs. On the digital side I've learnt about digital marketing, building web apps, hosting them in the cloud on AWS and creating online content like podcasts, video and email. I'm happy to talk about placements, projects or anything in this portfolio.</p>
       <p class="fade" style="margin-top:28px"><a class="btn primary" href="mailto:N00256201@iadt.student.ie">Email me {{ARROW}}</a></p>
+      <div class="mail-fallback" id="mail-fb" hidden>
+        <p>No email app opened on this device. The address has been copied, or you can write it here:</p>
+        <p class="mail-opts"><a class="mini" href="https://outlook.office.com/mail/deeplink/compose?to=N00256201@iadt.student.ie" target="_blank" rel="noopener">Outlook</a><a class="mini" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=N00256201@iadt.student.ie" target="_blank" rel="noopener">Gmail</a></p>
+      </div>
     </div>
     <ul class="clist fade" aria-label="Contact details">
       <li><span class="lab">Email</span><a class="val" href="mailto:N00256201@iadt.student.ie">N00256201@iadt.student.ie</a><button class="mini" id="cp" type="button" aria-describedby="cp-status">Copy</button></li>
@@ -51,5 +55,21 @@ document.getElementById('cp').addEventListener('click', function () {
   var b = this, s = document.getElementById('cp-status'), t = 'N00256201@iadt.student.ie';
   function ok() { b.textContent = 'Copied'; s.textContent = 'Email address copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {});
+});
+/* if no email app opens, copy the address and offer web mail instead */
+document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var left = false, fb = document.getElementById('mail-fb'), t = 'N00256201@iadt.student.ie';
+    function gone() { left = true; }
+    addEventListener('blur', gone, { once: true });
+    document.addEventListener('visibilitychange', gone, { once: true });
+    setTimeout(function () {
+      removeEventListener('blur', gone);
+      if (left) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
+      fb.hidden = false;
+      document.getElementById('cp-status').textContent = 'No email app opened. Address copied. Outlook and Gmail links shown.';
+    }, 1200);
+  });
 });
 </script>
