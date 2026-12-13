@@ -260,3 +260,5 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .film-sec{padding-top:0}
 .film-frame{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(0,0,0,.5)}
 .film-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.stats.stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.stats.stats-3{grid-template-columns:1fr}}

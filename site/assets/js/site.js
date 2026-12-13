@@ -99,9 +99,9 @@
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}' +
     'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}' +
     'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;float T=t*.1;' +
-    'vec2 dm=(uv-m)*vec2(r.x/r.y,1.);float fall=exp(-dot(dm,dm)*9.)*a;q+=(vec2(-dm.y,dm.x)*2.2-v*9.)*fall;' +
+    'vec2 dm=(uv-m)*vec2(r.x/r.y,1.);float fall=exp(-dot(dm,dm)*9.)*a;q+=(vec2(-dm.y,dm.x)*2.2-v*9.)*fall*.25;' +
     'vec2 w=vec2(fbm(q+vec2(0.,T)),fbm(q+vec2(5.2,1.3)-T));float s=fbm(q+2.4*w+vec2(T*.6,-T));' +
-    'float d=length(dm);float light=smoothstep(.95,0.,d)*.5*a+.32;float ember=smoothstep(.48,.92,s)*light+smoothstep(.3,.85,s)*fall*.45;' +
+    'float d=length(dm);float light=smoothstep(.95,0.,d)*.125*a+.32;float ember=smoothstep(.48,.92,s)*light+smoothstep(.3,.85,s)*fall*.11;' +
     'float s2=fbm(q*1.4+1.6*w+vec2(T*1.3,-T*2.4));float s3=fbm(q*.8-w+vec2(-T*.8,-T*1.6));' +
     'vec3 col=vec3(.039)+vec3(1.,.42,.10)*ember*.42*k+vec3(.8,.28,0.)*pow(s,4.)*.18*light*k+vec3(.62,.27,.08)*smoothstep(.42,.9,s2)*.26*k+vec3(.32,.17,.1)*smoothstep(.4,.85,s3)*.22;' +
     'col*=mix(1.,smoothstep(1.6,.2,distance(uv,vec2(.5,.5))),.7);gl_FragColor=vec4(col,1.);}';
@@ -144,7 +144,7 @@
   }
   addEventListener('resize', size); size();
   function spawn(n) {
-    for (var i = 0; i < n && parts.length < 320; i++) {
+    for (var i = 0; i < n && parts.length < 80; i++) {
       var ang = Math.random() * 6.283, rr = Math.random() * 10;
       parts.push({ x: px + Math.cos(ang) * rr, y: py + Math.sin(ang) * rr,
         vx: (Math.random() - .5) * 2.4 + pvx * .25, vy: -(1 + Math.random() * 3) + pvy * .15,
@@ -164,7 +164,7 @@
       var nx = px + (ex - px) * .35, ny = py + (ey - py) * .35;
       pvx = nx - px; pvy = ny - py; px = nx; py = ny;
       if (nearCheck) { near = nearControl(ex, ey); nearCheck = false; }
-      if (on && !near) spawn(1 + (Math.random() < .6 ? 1 : 0) + Math.min(8, Math.hypot(pvx, pvy) * .25 | 0));
+      if (on && !near) { var want = (1 + (Math.random() < .6 ? 1 : 0) + Math.min(8, Math.hypot(pvx, pvy) * .25 | 0)) * .25; spawn(Math.floor(want + Math.random())); }
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       var tt = now / 1000;
