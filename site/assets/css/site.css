@@ -286,3 +286,20 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 
 /* home hero fills exactly the first screen under the header, so the name pyramid and the line under it are visible on open */
 @media (min-width:761px){.hero.home{min-height:calc(100svh - var(--head));height:calc(100svh - var(--head));padding:clamp(16px,3vh,36px) 0 clamp(20px,4vh,44px);align-items:center}}
+
+/* CV section */
+.cv-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media (max-width:900px){.cv-grid{grid-template-columns:1fr}}
+.cv-sec{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.cv-main .cv-sec:not(:first-child){margin-top:40px}
+.cv-item{position:relative;padding:0 0 22px 22px;border-left:1px solid var(--line);margin-left:4px}
+.cv-item::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.cv-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.cv-head h4{margin:0;font:600 18px/1.3 var(--body)}
+.cv-date{font:500 13px/1.3 var(--body);color:var(--muted);white-space:nowrap}
+.cv-place{margin:4px 0 8px;color:var(--muted);font-size:15px}
+.cv-item ul{margin:0;padding-left:18px}
+.cv-item li{margin:4px 0;font-size:15.5px}
+.cv-side{display:flex;flex-direction:column;gap:16px}
+.cv-side .card p{margin:0}
+.cv-side .chips{margin:0}
