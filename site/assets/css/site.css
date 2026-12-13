@@ -304,7 +304,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .cv-side .card p{margin:0}
 .cv-side .chips{margin:0}
 
-.mail-fallback{margin-top:16px;max-width:440px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.5}
-.mail-fallback[hidden]{display:none}
-.mail-opts{display:flex;gap:10px;margin-top:10px}
-.mail-opts .mini{display:inline-flex;align-items:center;text-decoration:none}
+.mail-wrap{position:relative;display:inline-block}
+.mail-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;min-width:200px;margin:0;padding:6px;list-style:none;background:#141414;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.mail-menu[hidden]{display:none}
+.mail-menu a,.mail-menu button{display:block;width:100%;padding:11px 14px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 15px/1.2 var(--body);text-align:left;text-decoration:none;cursor:pointer}
+.mail-menu a:hover,.mail-menu button:hover,.mail-menu a:focus-visible,.mail-menu button:focus-visible{background:rgba(255,255,255,.07);color:var(--accent)}
